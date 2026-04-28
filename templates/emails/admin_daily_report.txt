@@ -1,0 +1,9 @@
+Rapport quotidien Partage Repas — {{ date }}
+
+Commandes         : {{ total_orders }}
+Chiffre d'affaires: {{ total_revenue }} €
+Commission        : {{ platform_fees }} €
+Nouveaux users    : {{ new_users }}
+Nouveaux vendeurs : {{ new_sellers }}
+
+— Partage Repas

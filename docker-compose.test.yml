@@ -1,0 +1,45 @@
+# docker-compose.test.yml
+# Runs the full test suite inside Docker.
+# No host port bindings → no conflict with other running containers.
+version: '3.9'
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: partage_repas_db_test
+    environment:
+      POSTGRES_DB: partage_repas_dev
+      POSTGRES_USER: partage_user
+      POSTGRES_PASSWORD: partage_password
+    # intentionally no ports: mapping (internal network only)
+    tmpfs:
+      - /var/lib/postgresql/data   # ephemeral — wiped after run
+
+  redis:
+    image: redis:7-alpine
+    container_name: partage_repas_redis_test
+    # no ports: mapping
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    container_name: partage_repas_api_test
+    env_file: .env
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+      POSTGRES_HOST: db
+    command: >
+      sh -c "
+        echo 'Waiting for DB...' &&
+        until nc -z db 5432; do sleep 1; done &&
+        echo 'DB ready.' &&
+        python manage.py migrate --run-syncdb &&
+        pytest --no-cov -v
+      "
+    depends_on:
+      - db
+      - redis
+    volumes:
+      - .:/app

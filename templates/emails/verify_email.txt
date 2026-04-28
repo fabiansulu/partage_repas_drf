@@ -1,0 +1,10 @@
+Bienvenue, {{ full_name }} !
+
+Merci de vous être inscrit sur Partage Repas.
+
+Vérifiez votre email en ouvrant ce lien :
+{{ verification_url }}
+
+Ce lien expire dans 24 heures.
+
+— L'équipe Partage Repas

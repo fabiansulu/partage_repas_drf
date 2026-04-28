@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Vérification de votre adresse email</title>
+</head>
+<body style="font-family:Arial,sans-serif;color:#333;max-width:600px;margin:0 auto;padding:20px;">
+  <div style="text-align:center;margin-bottom:30px;">
+    <h1 style="color:#E85D04;">Partage Repas 🍽️</h1>
+  </div>
+  <h2>Bienvenue, {{ full_name }} !</h2>
+  <p>Merci de vous être inscrit sur <strong>Partage Repas</strong>.</p>
+  <p>Veuillez confirmer votre adresse email en cliquant sur le bouton ci-dessous :</p>
+  <div style="text-align:center;margin:30px 0;">
+    <a href="{{ verification_url }}"
+       style="background-color:#E85D04;color:#fff;padding:14px 28px;border-radius:6px;text-decoration:none;font-size:16px;font-weight:bold;">
+      Vérifier mon email
+    </a>
+  </div>
+  <p style="color:#888;font-size:12px;">
+    Ce lien expire dans 24 heures. Si vous n'avez pas créé de compte, ignorez cet email.
+  </p>
+  <hr style="border:none;border-top:1px solid #eee;">
+  <p style="color:#aaa;font-size:11px;text-align:center;">© Partage Repas — Tous droits réservés</p>
+</body>
+</html>
